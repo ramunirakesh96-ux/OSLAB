@@ -1,0 +1,70 @@
+•	mkdir -p OS_Practicals/practical3
+•	cd OS_Practicals/practical3
+•	pwd
+•	python3 --version
+•	gcc --version
+•	nano process_info.py
+•	python3 process_info.py
+•	nano fork_demo.py
+•	python3 fork_demo.py
+•	nano wait_demo.py
+•	python3 wait_demo.py
+•	nano exec_demo.py
+•	python3 exec_demo.py
+•	echo -e "Welcome to Operating Systems Lab\nLearning File System Calls\nPython Practical Session 3" > source.txt
+•	cat source.txt
+•	nano file_copy.py
+•	python3 file_copy.py
+•	cat destination.txt
+•	diff source.txt destination.txt
+process_info.py
+import os
+ 
+print("Process ID:", os.getpid())
+print("Parent Process ID:", os.getppid())
+fork_demo.py
+import os
+ 
+print("Parent Process")
+print("Parent PID:", os.getpid())
+ 
+pid = os.fork()
+ 
+if pid == 0:
+    print("Child Process")
+    print("Child PID:", os.getpid())
+    print("Parent PID:", os.getppid())
+else:
+    print("Child PID:", pid)
+wait_demo.py
+import os
+import time
+
+pid = os.fork()
+ 
+if pid == 0:
+    print("Child Process Started")
+    print("Child PID:", os.getpid())
+    time.sleep(2)
+    print("Child Process Finished")
+else:
+    print("Parent Process Waiting")
+    os.wait()
+    print("Parent Process Resumed")
+    print("Parent Process PID:", os.getpid())
+exec_demo.py
+import os
+ 
+print("Before exec()")
+os.execvp("echo", ["echo", "New program executed using exec()"])
+file_copy.py
+src = open("source.txt", "r")
+dst = open("destination.txt", "w")
+ 
+dst.write(src.read())
+ 
+src.close()
+dst.close()
+ 
+print("File copied successfully")
+
